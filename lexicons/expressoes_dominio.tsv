@@ -1,0 +1,55 @@
+# expressões de 2 ou 3 palavras (chave normalizada, sem acento)	valência
+# --- prazo / entrega (vêm da versão anterior; aparecem na base de e-commerce usada como proxy)
+antes do prazo	2.5
+antes da data	2.2
+antes do previsto	2.5
+antes do esperado	2.5
+dentro do prazo	2.2
+no prazo	2.0
+dentro do previsto	2.0
+como esperado	1.8
+bem embalado	2.0
+bem embalada	2.0
+tudo certo	1.8
+fora do prazo	-2.5
+depois do prazo	-2.5
+alem do prazo	-2.5
+nao chegou	-2.5
+nao recebi	-2.8
+nao entregaram	-2.8
+nao entregue	-2.5
+sem resposta	-2.2
+sem monitoramento	-2.0
+ate agora	-1.0
+prazo vencido	-2.5
+# --- esteira / sensores / manutenção
+dentro do limite	2.0
+dentro da faixa	2.0
+temperatura normal	2.0
+vibracao normal	2.0
+operando normalmente	2.2
+funcionando normalmente	2.2
+linha liberada	1.8
+sem paradas	2.2
+sem falhas	2.0
+sem alertas	1.5
+sem ruido	1.8
+manutencao preventiva	1.5
+manutencao programada	1.2
+fora da faixa	-2.8
+acima do limite	-3.0
+vibracao alta	-2.8
+vibracao elevada	-2.8
+temperatura alta	-2.5
+temperatura elevada	-2.5
+pico de vibracao	-3.0
+mancal quente	-3.0
+mancal desgastado	-3.2
+falha no mancal	-3.2
+parada nao programada	-3.5
+parada inesperada	-3.2
+parou de funcionar	-3.2
+linha parada	-3.0
+parada da linha	-3.0
+fora de operacao	-3.0
+risco de parada	-3.2
