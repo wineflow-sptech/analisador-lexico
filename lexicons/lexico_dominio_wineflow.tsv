@@ -1,6 +1,7 @@
-# Léxico de domínio WineFlow (esteiras transportadoras em vinícolas + vocabulário de manutenção). Escala igual à do LeIA (-4 a +4).
-# Sobrescreve o léxico base. Os termos genéricos (otima, pessimo, atraso...) vêm da versão anterior do projeto, escolhidos olhando SÓ a
-# partição de treino. Os termos de esteira/manutenção foram escritos a partir do conhecimento do domínio, sem olhar a partição de teste.
+# Léxico de domínio WineFlow (esteiras transportadoras em vinícolas + vocabulário de manutenção). Escala do LeIA: -4 a +4.
+# Sobrescreve o léxico base. Os termos de esteira e manutenção foram escritos a partir do conhecimento do domínio;
+# os genéricos (otima, pessimo, atraso...) foram herdados da versão anterior do projeto.
+# Termos de e-commerce (estorno, devolver, cancelar, extraviado, embalado) foram removidos.
 # --- positivos (genéricos)
 otima	2.8
 otimas	2.8
@@ -23,7 +24,6 @@ agil	2.0
 impecavel	2.8
 intacto	2.2
 conservado	2.0
-embalado	1.2
 esperado	1.0
 previsto	1.0
 estipulado	1.0
@@ -51,27 +51,19 @@ preventiva	1.2
 liberada	1.5
 fresco	1.5
 # --- negativos (genéricos)
-estorno	-1.8
 insatisfeita	-2.5
 insatisfeito	-2.5
-devolver	-1.5
-devolucao	-1.5
 faltando	-2.0
 falta	-1.5
 pessima	-3.0
 pessimo	-3.0
 reclamacao	-2.0
-cancelamento	-1.5
-cancelar	-1.5
-cancelei	-1.5
 ninguem	-1.0
 avariado	-2.5
 avariada	-2.5
 avariou	-2.5
 deteriorado	-3.0
 deteriorada	-3.0
-extraviado	-3.0
-extraviada	-3.0
 atraso	-2.2
 atrasou	-2.2
 atrasado	-2.2
@@ -128,7 +120,7 @@ alerta	-1.2
 critico	-2.5
 critica	-2.5
 anomalia	-2.2
-# --- neutralizados (o léxico base pontua positivo, mas no domínio aparecem em reclamações)
+# --- neutralizados (palavras comuns que o léxico base pontua como positivas)
 respeito	0.0
 favor	0.0
 satisfacao	0.3

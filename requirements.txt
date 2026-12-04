@@ -1,5 +1,3 @@
-pandas>=2.0
 matplotlib>=3.7
 numpy>=1.24
-paho-mqtt>=2.0   # só para o comando 'publicar' (opcional)
 pytest>=7        # só para os testes (opcional)

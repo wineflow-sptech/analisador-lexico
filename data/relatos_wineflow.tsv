@@ -1,0 +1,144 @@
+# Corpus próprio do WineFlow: relatos curtos de operadores, manutenção e gestão sobre as esteiras.
+# Colunas separadas por TAB:  rótulo <TAB> parte <TAB> relato
+#   rótulo: positivo | negativo | neutro
+#   parte : dev   = pode ser usada para ajustar o léxico (olhe os erros daqui)
+#           teste = NÃO olhar os erros; serve só para medir a acurácia final
+# Critério de rótulo (julga o ESTADO da esteira/operação descrito no relato, não o tom da pessoa):
+#   positivo = esteira bem, problema resolvido, elogio à operação ou à manutenção
+#   negativo = falha, parada, risco, atraso, reclamação, sensor ou monitoramento fora do ar
+#   neutro   = registro factual sem juízo (inspeção feita, agenda, leitura de rotina, troca programada)
+# As 11 últimas linhas (todas 'dev') vieram do antigo arquivo de exemplos: elas ajudaram a escrever o léxico,
+# por isso NÃO entram no teste.
+# ATENÇÃO: esta é a PRIMEIRA LEVA, escrita como rascunho com apoio de IA. O grupo deve revisar os rótulos,
+# reescrever o que não soar real e, de preferência, acrescentar relatos de verdade da vinícola.
+negativo	dev	A esteira 2 parou no meio da descarga de uva e a fila de caminhão já passa de uma hora.
+negativo	teste	O mancal do rolo de retorno tá esquentando demais, passei a mão e não dava pra segurar.
+negativo	dev	Correia patinando de novo, perdemos metade da carga de chardonnay no chão.
+negativo	teste	A vibração da esteira 3 subiu muito desde ontem, acho que o rolamento vai pifar.
+negativo	dev	O motor desarmou três vezes no turno da noite e ninguém sabe o motivo ainda.
+negativo	teste	O alarme de temperatura disparou no mancal e o sensor ficou fora do ar logo depois.
+negativo	dev	Pico de vibração às 14h, a linha ficou parada quase 40 minutos em plena colheita.
+negativo	teste	Rolo travado e a correia está rasgando na borda, urgente trocar antes de amanhã.
+negativo	dev	A esteira de seleção está fazendo um barulho esquisito, parece metal raspando.
+negativo	teste	Estamos com gargalo na recepção porque a esteira principal não aguenta o volume da safra.
+negativo	dev	A manutenção prometeu consertar ontem e até agora nada, a esteira continua parada.
+negativo	teste	Tem vazamento de óleo no redutor, pingando no chão perto da moega.
+negativo	dev	A correia desalinhou de novo, vive saindo do rolo, toda semana a mesma coisa.
+negativo	teste	Não consegui acompanhar a velocidade pelo painel, o sensor não mandou nenhum dado o dia todo.
+negativo	dev	O sensor de vibração do mancal 4 está marcando valor impossível, não dá pra confiar nas leituras.
+negativo	teste	A parada inesperada da esteira atrasou o esmagamento e a uva ficou esperando ao sol.
+negativo	dev	O tambor de acionamento está em péssimo estado, todo desgastado e com folga.
+negativo	teste	Cheiro de queimado vindo do motor da esteira 1, desliguei por segurança.
+negativo	dev	Isso é um absurdo, terceira falha no mesmo mancal este mês e ninguém resolve.
+negativo	teste	A corrente da esteira esticou demais e começou a pular dente, risco de arrebentar.
+negativo	dev	Perdemos a manhã inteira, a esteira quebrou logo no primeiro dia de vindima.
+negativo	teste	A temperatura do motor está acima do normal desde cedo e só piora.
+negativo	dev	O inversor deu erro e a esteira ficou na velocidade mínima o turno todo, a produção caiu muito.
+negativo	teste	Chegou a peça errada pra trocar o rolamento, de novo vamos ficar parados.
+negativo	dev	A esteira da safra tardia está com muita trepidação, parece que o suporte afrouxou.
+negativo	teste	A equipe da noite reclamou que a esteira engasga toda hora com cacho grande.
+negativo	dev	Sem acesso ao painel de monitoramento desde as 6h, estamos trabalhando às cegas.
+negativo	teste	O rolamento do rolo 7 estourou, estilhaços na uva, tivemos que descartar o lote.
+negativo	dev	A esteira não parte de jeito nenhum, aperta o botão e nada acontece.
+negativo	teste	Preocupado com a vibração do motor, o valor vem subindo toda semana e ninguém olhou.
+negativo	dev	Correia furada na emenda, uva caindo por baixo, bagunça total na área.
+negativo	teste	Já é a segunda vez hoje que a esteira trava, assim não dá pra fechar a meta da safra.
+negativo	dev	O mancal do lado direito está soltando fumaça, parada imediata.
+negativo	teste	Demorou quase duas horas pro técnico chegar e quando chegou disse que faltava peça.
+negativo	dev	Muito ruído no redutor, não estava assim semana passada, algo mudou.
+negativo	teste	A proteção do rolo rompeu e a uva está enroscando no eixo.
+negativo	dev	Estamos no limite, se essa esteira falhar de novo no pico da colheita vamos ter prejuízo grande.
+negativo	teste	Reclamação do turno: a esteira treme tanto que o pessoal da triagem não consegue selecionar.
+negativo	dev	Nível de vibração crítico no mancal 2, recomendo parar a linha agora.
+negativo	teste	Ficou tudo parado por causa de um parafuso solto que ninguém inspecionou.
+positivo	dev	A esteira rodou o dia todo sem nenhuma parada, ótimo ritmo na recepção.
+positivo	teste	Depois da troca do rolamento a vibração caiu e a esteira ficou silenciosa.
+positivo	dev	A manutenção chegou rápido e resolveu o problema em menos de meia hora, parabéns à equipe.
+positivo	teste	Turno tranquilo, nenhuma ocorrência e temperatura dos mancais estável.
+positivo	dev	Correia nova instalada, alinhada e funcionando redondinho.
+positivo	teste	Gostei muito do painel novo, agora dá pra ver a vibração de cada esteira em tempo real.
+positivo	dev	A safra está rendendo bem e a linha de transporte acompanhando sem gargalo.
+positivo	teste	Lubrificação feita, mancal frio e sem ruído, tudo certo.
+positivo	dev	Ficamos surpresos, a esteira 3 aguentou o pico da colheita sem esquentar.
+positivo	teste	O alerta de vibração avisou a tempo e conseguimos trocar o mancal antes de quebrar, ótimo.
+positivo	dev	Velocidade constante o turno inteiro, sem engasgo, a carga de uva fluiu bem.
+positivo	teste	A manutenção preventiva de ontem fez diferença, a esteira está bem mais suave.
+positivo	dev	Excelente trabalho do pessoal da manutenção, a linha voltou antes do esperado.
+positivo	teste	A esteira de seleção está calibrada e a triagem rendeu muito mais hoje.
+positivo	dev	Sem vazamento no redutor depois do reparo, ficou perfeito.
+positivo	teste	O motor está operando na temperatura normal e não teve nenhum alarme essa semana.
+positivo	dev	Que alívio, o problema de desalinhamento acabou depois do ajuste, a correia não saiu mais do rolo.
+positivo	teste	O sensor voltou a mandar dados certinho, monitoramento funcionando de novo.
+positivo	dev	A nova proteção do rolo funcionou, nada de uva enroscando no eixo.
+positivo	teste	Tudo funcionando normal, a esteira está estável e a produção no ritmo previsto.
+positivo	dev	Parabéns ao time, fechamos o dia de vindima sem uma parada sequer.
+positivo	teste	O técnico explicou direitinho o que foi feito e a esteira ficou ótima.
+positivo	dev	Pela primeira vez no mês a vibração do mancal 2 ficou dentro do limite.
+positivo	teste	Muito bom o novo suporte, acabou a trepidação da esteira.
+positivo	dev	Fiquei satisfeito, a esteira 1 voltou a operar e o gargalo da recepção sumiu.
+positivo	teste	Cheguei no turno e já estava tudo liberado e funcionando, excelente passagem de turno.
+positivo	dev	A esteira ficou muito mais silenciosa depois da lubrificação, o pessoal da triagem elogiou.
+positivo	teste	O dashboard está mostrando todas as esteiras em verde, operação segura.
+positivo	dev	Troca do rolo concluída com sucesso, esteira rodando suave e sem folga.
+positivo	teste	O monitoramento detectou o aquecimento cedo e evitamos a parada, funcionou muito bem.
+positivo	dev	A correia aguentou bem a carga extra de cabernet, nenhuma reclamação do turno.
+positivo	teste	Resolvido o problema do inversor, a velocidade voltou ao normal e a produção engrenou.
+positivo	dev	A peça de reposição chegou antes do prazo e já está instalada, esteira rodando.
+positivo	teste	Muito satisfeito com a estabilidade da linha nesta safra, bem melhor que a do ano passado.
+positivo	dev	Esteira limpa, alinhada, sem barulho nenhum, pronta pro próximo turno.
+positivo	teste	Boa notícia: a leitura de vibração voltou ao patamar normal depois do balanceamento.
+positivo	dev	A equipe da noite elogiou a esteira nova, rápida e sem engasgar com cacho grande.
+positivo	teste	Nenhum problema com a esteira hoje, tudo certinho do começo ao fim.
+positivo	dev	A inspeção de hoje não achou nada fora do padrão, esteira em ótimo estado.
+positivo	teste	Adorei o relatório automático, mostra tudo que aconteceu na esteira sem eu precisar perguntar.
+neutro	dev	Inspeção visual da esteira 2 realizada às 8h conforme o roteiro.
+neutro	teste	Troca de turno às 14h, esteira 1 em operação com carga de tinta.
+neutro	dev	A manutenção preventiva da esteira 3 está agendada para sábado.
+neutro	teste	Registrada leitura de temperatura do mancal 1 às 10h para o relatório semanal.
+neutro	dev	Esteira 4 desligada às 18h para a limpeza de fim de dia.
+neutro	teste	Vibração registrada em 3,2 mm/s às 10h, leitura de rotina.
+neutro	dev	Foram processadas 42 toneladas de uva no turno da manhã.
+neutro	teste	Reunião de segurança sobre a operação das esteiras marcada para segunda às 9h.
+neutro	dev	O técnico vai passar amanhã para olhar o redutor da esteira de seleção.
+neutro	teste	Ordem de serviço aberta para lubrificação dos rolos da esteira principal.
+neutro	dev	A esteira 2 foi movida para a linha de brancas conforme o planejamento da safra.
+neutro	teste	O lote de uva syrah entrou pela esteira 1 às 7h e saiu às 11h.
+neutro	dev	Comunicado: os sensores de velocidade serão recalibrados na quarta-feira.
+neutro	teste	Peça de reposição solicitada ao fornecedor, previsão de entrega na sexta.
+neutro	dev	A esteira 3 ficou desligada durante o intervalo de almoço.
+neutro	teste	Registro do turno: sem observações adicionais.
+neutro	dev	A velocidade da esteira foi ajustada para 0,8 m/s a pedido da triagem.
+neutro	teste	Os dados de vibração e temperatura foram exportados para a planilha mensal.
+neutro	dev	A montagem do novo suporte do rolo de retorno está prevista para a próxima semana.
+neutro	teste	O operador João assumiu a esteira 2 no turno da tarde.
+neutro	dev	Esteira 1 lavada com água e sanitizante antes de receber o lote de merlot.
+neutro	teste	A equipe de manutenção revisou o checklist de inspeção das esteiras.
+neutro	dev	Sensor de temperatura instalado no mancal 3 na terça-feira.
+neutro	teste	A linha de recepção opera em dois turnos durante a safra.
+neutro	dev	Foi feito o backup dos dados de monitoramento das esteiras.
+neutro	teste	Estoque de correias reserva: duas unidades no almoxarifado.
+neutro	dev	A esteira de seleção tem 12 metros e três rolos de apoio.
+neutro	teste	O gerente pediu o relatório de horas de operação da esteira 2.
+neutro	dev	Horário da próxima inspeção de mancais: quinta às 15h.
+neutro	teste	Nesta semana foram registradas 5 leituras de vibração no mancal 2.
+neutro	dev	O fornecedor entregou os rolamentos, conferidos pelo almoxarifado.
+neutro	teste	A esteira 4 aguarda liberação do setor de qualidade para a próxima carga.
+neutro	dev	O treinamento dos operadores sobre o novo painel será na terça-feira.
+neutro	teste	Foi anotada a pressão de ar do sistema de tensionamento: 6 bar.
+neutro	dev	A correia da esteira 2 tem previsão de troca no fim da safra.
+neutro	teste	Registro de abertura da linha às 6h30 com todas as esteiras em modo automático.
+neutro	dev	A temperatura ambiente na recepção estava em 31 graus à tarde.
+neutro	teste	Foi solicitado orçamento de um novo motor para a esteira 1.
+neutro	dev	A planilha de ocorrências do mês foi enviada para o gerente de produção.
+neutro	teste	Anotado: a esteira 3 está operando a 70% da capacidade por decisão do planejamento.
+positivo	dev	A esteira operou o turno inteiro sem paradas e a vibração ficou dentro do limite.
+positivo	dev	Mancal lubrificado, temperatura normal e velocidade estável. Recomendo!
+positivo	dev	Manutenção preventiva concluída antes do prazo, esteira silenciosa e alinhada.
+negativo	dev	A esteira parou durante a colheita e a linha ficou parada por horas.
+negativo	dev	Vibração alta no mancal e temperatura subindo, risco de parada, péssimo sinal!
+negativo	dev	O motor superaqueceu e o rolamento está desgastado.
+negativo	dev	Não recebi o alerta da esteira e ninguém respondeu no turno da noite.
+negativo	dev	A correia desalinhou, está rangendo e com barulho forte.
+positivo	dev	Não tivemos nenhum problema, a esteira funcionou tudo certinho.
+negativo	dev	Muito ruim, a esteira falhou e ficou sem monitoramento.
+neutro	dev	A esteira foi inspecionada na terça-feira.

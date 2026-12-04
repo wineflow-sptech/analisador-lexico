@@ -1,5 +1,5 @@
 # expressões de 2 ou 3 palavras (chave normalizada, sem acento)	valência
-# --- prazo / entrega (vêm da versão anterior; aparecem na base de e-commerce usada como proxy)
+# prazo e atendimento (genéricas, valem também para peça de reposição e chamado de manutenção)
 antes do prazo	2.5
 antes da data	2.2
 antes do previsto	2.5
@@ -8,16 +8,12 @@ dentro do prazo	2.2
 no prazo	2.0
 dentro do previsto	2.0
 como esperado	1.8
-bem embalado	2.0
-bem embalada	2.0
 tudo certo	1.8
 fora do prazo	-2.5
 depois do prazo	-2.5
 alem do prazo	-2.5
 nao chegou	-2.5
 nao recebi	-2.8
-nao entregaram	-2.8
-nao entregue	-2.5
 sem resposta	-2.2
 sem monitoramento	-2.0
 ate agora	-1.0

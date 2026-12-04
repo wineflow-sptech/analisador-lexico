@@ -1,8 +1,7 @@
 # Analisador Léxico de Sentimento – WineFlow
 
-Entregável de **Análise de Algoritmos** (Sprint 3): analisador léxico para comentários e relatos sobre o
-tema do projeto **WineFlow** (monitoramento de saúde e manutenção preditiva de esteiras transportadoras em
-vinícolas), com extração de sentimento e análise de complexidade.
+Entregável de **Análise de Algoritmos** (Sprint 3): analisador léxico que classifica o sentimento de relatos
+sobre as esteiras transportadoras de uma vinícola (tema do projeto **WineFlow**), com análise de complexidade.
 
 ## 0. Contexto do projeto
 
@@ -13,9 +12,9 @@ esteiras (e o desgaste de componentes como mancais) via MQTT, grava os dados e m
 O que os sensores **não** capturam: o que operadores, equipe de manutenção e gestão *escrevem* sobre as
 esteiras (relatos de turno, ordens de serviço, mensagens). Frases como "a esteira parou durante a
 colheita" ou "mancal quente e fazendo barulho" aparecem em texto livre que ninguém lê em volume. Este
-analisador transforma esses relatos em um número (sentimento) que entra no mesmo Grafana.
+analisador transforma esses relatos em um número (sentimento) que pode ser cruzado com os dados dos sensores.
 
-Personas do dashboard:
+Personas do dashboard e uso previsto do sentimento:
 
 | Persona | Foco | Uso do sentimento |
 |---|---|---|
@@ -28,14 +27,14 @@ Requisitos: Python 3.10+.
 
 ```bash
 # 1) entre na pasta e crie um ambiente virtual
-cd analisador_lexico
+cd analisador-lexico
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
 # 2) instale as dependências
 pip install -r requirements.txt
 
-# 3) rode tudo de uma vez (preparo -> avaliação -> benchmark -> demo)
+# 3) rode tudo de uma vez (relatos -> benchmark -> demo)
 python main.py tudo
 ```
 
@@ -43,15 +42,13 @@ Ou comando a comando:
 
 | Comando | O que faz | Saída |
 |---|---|---|
-| `python main.py preparar` | Filtra comentários de logística no Olist e adapta o vocabulário p/ esteiras de vinícola | `data/comentarios_wineflow.csv`, `outputs/preparo.json` |
-| `python main.py avaliar` | Roda o analisador e mede acurácia (treino × teste, léxico base × base+domínio) | `outputs/metricas.json`, `resultados_sentimento.csv`, `matriz_confusao.png`, `resumo_sentimento.json`, `amostra_para_rotular_a_mao.csv` |
+| `python main.py relatos` | Mede a acurácia no corpus de relatos do WineFlow (partes dev e teste) e lista os erros da parte dev | `outputs/metricas.json`, `resultados.csv`, `matriz_confusao.png` |
 | `python main.py benchmark` | 3 experimentos de complexidade | `outputs/benchmark_complexidade.png`, `benchmark.json` |
-| `python main.py demo` | 11 frases sintéticas de esteira/manutenção | terminal |
+| `python main.py demo` | Sorteia 6 relatos da parte dev e mostra quais palavras pesaram | terminal |
 | `python main.py demo "A esteira parou durante a colheita"` | Analisa uma frase sua | terminal |
 | `python -m pytest -q tests` | Testes automatizados | terminal |
-| `python main.py publicar --dry-run` | (opcional) mostra o JSON que iria para o MQTT | terminal |
 
-Tempo total: cerca de 1 minuto num notebook comum.
+Tempo total: cerca de 10 segundos num notebook comum.
 
 ## 2. Estrutura
 
@@ -60,38 +57,45 @@ main.py                         CLI
 src/lexer.py                    scanner léxico escrito à mão (O(n))
 src/lexicon.py                  4 estruturas p/ o léxico: lista, ordenada+busca binária, hash, trie
 src/sentiment.py                pontuação: negação, intensificadores, "mas", CAIXA ALTA, expressões
-src/adapt.py                    filtro de logística + mapeamento de termos p/ esteiras de vinícola
-src/evaluate.py / benchmark.py  métricas e experimentos de complexidade
-src/mqtt_publish.py             (opcional) publica o resumo no broker MQTT
-lexicons/                       léxico base (LeIA, MIT) + léxico de domínio WineFlow + expressões + mapeamento
-data/olist_reviews_comentarios.csv   base Olist (40.977 comentários reais, e-commerce)
-data/exemplos_wineflow.tsv           frases SINTÉTICAS de esteira/manutenção
+src/pipeline.py                 caminhos do projeto e montagem do analisador
+src/relatos.py                  carrega o corpus, mede acurácia, gera a matriz de confusão
+src/benchmark.py                experimentos de complexidade
+lexicons/                       léxico base (LeIA, MIT) + léxico de domínio WineFlow + expressões
+data/relatos_wineflow.tsv       corpus próprio: 131 relatos rotulados (positivo/negativo/neutro, dev/teste)
 ```
 
-## 3. Dados e adaptação
+## 3. O corpus de relatos
 
-- **Base**: *Brazilian E-Commerce Public Dataset by Olist* (Kaggle), reviews reais de clientes
-  sobre pedidos 2016–2018. Dos 40.977 comentários com texto, ficam **21.282** após limpeza,
-  remoção de duplicados e filtro por termos de entrega/transporte.
-- **Por que essa base serve como proxy**: não existe (ainda) um corpus público de relatos de operação de
-  esteiras de vinícola. Os comentários do Olist que falam de atraso, avaria e falta de acompanhamento têm a
-  mesma estrutura de linguagem de um relato de falha ("chegou travado", "atrasou a linha de produção",
-  "sem monitoramento"), então servem para exercitar e medir o algoritmo.
-- **Adaptação ao domínio** (reproduzível, em `lexicons/`):
-  1. `mapeamento_dominio.tsv`: produto→equipamento, pedido→ordem de serviço, encomenda→peça de reposição,
-     quebrado→travado, danificado→desgastado, amassado→desalinhado, estragado→inoperante,
-     rastreio→monitoramento por sensores, atraso→atraso na linha de produção etc.
-     (17.396 substituições em 13.786 comentários).
-  2. `lexico_dominio_wineflow.tsv` + `expressoes_dominio.tsv`: termos de esteira e manutenção
-     (travou, superaqueceu, desgastado, desalinhado, "vibração alta", "mancal quente",
-     "parada não programada", "risco de parada", "dentro do limite", "manutenção preventiva"…).
-- **Rótulo de referência**: vem da **nota da avaliação** (1–2 = negativo, 3 = neutro, 4–5 = positivo).
-  É uma aproximação, não anotação humana do texto.
-- **Honestidade metodológica**: a base **não é** de esteiras; é uma base de e-commerce adaptada. As
-  11 frases de `exemplos_wineflow.tsv` são sintéticas e servem só para demonstrar o léxico de domínio,
-  não para medir acurácia. Os termos específicos de esteira/manutenção foram escritos a partir do
-  conhecimento do domínio e **ainda não foram validados em relatos reais** de operadores.
-- **Léxico base**: LeIA (adaptação do VADER para português, licença MIT, em `lexicons/LICENSE_LeIA.txt`).
+`data/relatos_wineflow.tsv` reúne relatos curtos de operadores, manutenção e gestão sobre as esteiras. Cada
+linha tem o **rótulo humano** e a **parte**: `rótulo<TAB>parte<TAB>relato` (o TAB é obrigatório).
+
+| | positivo | negativo | neutro | total |
+|---|---|---|---|---|
+| dev | 24 | 26 | 21 | 71 |
+| teste | 20 | 20 | 20 | 60 |
+| **total** | 44 | 46 | 41 | **131** |
+
+- `dev`: pode ser usada para melhorar o léxico (olhe os erros daqui).
+- `teste`: **não** se olha para ajustar nada. Serve só para a medição final.
+- As 11 últimas linhas (todas `dev`) são as antigas frases de demonstração. Elas ajudaram a escrever o léxico,
+  por isso não entram no teste.
+
+**Critério de rótulo:** julga o **estado da esteira ou da operação** descrito, e não o tom de quem escreveu.
+*positivo* = esteira bem, problema resolvido, elogio à operação ou à manutenção. *negativo* = falha, parada,
+risco, atraso, reclamação, sensor ou monitoramento fora do ar. *neutro* = registro factual sem juízo
+(inspeção feita, agenda, leitura de rotina, troca programada).
+
+**Honestidade metodológica.** Esta é a **primeira leva do corpus, escrita como rascunho com apoio de IA**, e
+o léxico de domínio também foi escrito sem relatos reais de operadores. Antes de citar os números, o grupo
+precisa revisar os rótulos, reescrever o que não soar como relato real e, de preferência, acrescentar relatos
+de verdade da vinícola. Com 60 relatos no teste, a margem de erro é grande (cada relato vale cerca de
+1,7 ponto percentual).
+
+**Léxico.** Base: LeIA (adaptação do VADER para português, licença MIT, em `lexicons/LICENSE_LeIA.txt`), mais
+`lexico_dominio_wineflow.tsv` e `expressoes_dominio.tsv` com termos de esteira e manutenção (travou,
+superaqueceu, desgastado, desalinhado, "vibração alta", "mancal quente", "parada não programada",
+"risco de parada", "dentro do limite", "manutenção preventiva"…). Para acrescentar uma palavra, adicione uma
+linha `palavra<TAB>nota` (de −4 a +4, **sem acento e em minúsculas**) em `lexico_dominio_wineflow.tsv`.
 
 ## 4. Como o algoritmo funciona
 
@@ -108,7 +112,7 @@ data/exemplos_wineflow.tsv           frases SINTÉTICAS de esteira/manutenção
 
 ## 5. Análise de complexidade
 
-Notação: n = tamanho do texto, k = tokens, N = comentários, m = tamanho do léxico, L = tamanho da palavra.
+Notação: n = tamanho do texto, k = tokens, N = relatos, m = tamanho do léxico, L = tamanho da palavra.
 
 | Etapa | Tempo | Espaço | Justificativa |
 |---|---|---|---|
@@ -117,8 +121,8 @@ Notação: n = tamanho do texto, k = tokens, N = comentários, m = tamanho do l�
 | Consulta no léxico (hash) | O(L) ≈ O(1) | O(m·L) construção única | tabela hash |
 | Janelas de negação/intensificador | O(1) por palavra | O(1) | janela fixa de 3 |
 | Expressões | O(1) por palavra | O(1) | só 2 consultas extras (3-grama e 2-grama) |
-| Pontuação de 1 comentário | **O(k)** | O(k) | uma passada |
-| **N comentários** | **O(N · k̄)** = O(tokens totais) | O(k̄) por vez | linear no tamanho da entrada |
+| Pontuação de 1 relato | **O(k)** | O(k) | uma passada |
+| **N relatos** | **O(N · k̄)** = O(tokens totais) | O(k̄) por vez | linear no tamanho da entrada |
 
 Comparação de estruturas para o léxico (custo de **uma consulta**):
 
@@ -131,23 +135,26 @@ Comparação de estruturas para o léxico (custo de **uma consulta**):
 
 ### Resultados medidos (`python main.py benchmark`)
 
+O benchmark mede **tempo, não qualidade**. Como o corpus tem só 131 relatos, o volume de texto vem de
+**repetir o corpus** até 20.000 relatos. O que importa é o tamanho da entrada, e o analisador não guarda
+resultados anteriores, então a repetição não favorece o tempo medido.
+
 Inclinação da reta em escala log-log (1,0 = linear; 0,0 = constante):
 
 | Experimento | Inclinação medida | Esperado |
 |---|---|---|
 | Tokenização (scanner) vs. tamanho do texto | 1,05 | 1 (linear) |
-| Tokenização (regex) vs. tamanho do texto | 1,02 | 1 (linear) |
-| Consulta: lista | 0,99 | 1 (O(m)) |
+| Tokenização (regex) vs. tamanho do texto | 1,00 | 1 (linear) |
+| Consulta: lista | 0,98 | 1 (O(m)) |
 | Consulta: busca binária | 0,16 | ≈ 0 (O(log m)) |
 | Consulta: hash | 0,02 | 0 |
-| Consulta: trie | 0,12 | ≈ 0 |
-| Pipeline completo vs. N | 1,04 | 1 |
+| Consulta: trie | 0,11 | ≈ 0 |
+| Pipeline completo vs. N | 1,00 | 1 |
 
-Com léxico de 100 mil palavras, uma consulta custa ≈ **1.040 µs** na lista contra ≈ **0,05 µs** no hash
-(~20.000× mais rápido). O pipeline completo processa os 21.282 comentários (≈ 376 mil tokens) em
-cerca de 1 s (~2,6 a 2,8 µs/token, praticamente constante).
-
-Os tempos variam um pouco de máquina para máquina; as inclinações são o que importa.
+Com léxico de 100 mil palavras, uma consulta custa ≈ **1.050 µs** na lista contra ≈ **0,05 µs** no hash
+(~22.000× mais rápido). O pipeline completo processa 20.000 relatos (≈ 289 mil tokens) em cerca de 0,7 s
+(~2,5 µs/token, praticamente constante). Os tempos variam um pouco de máquina para máquina; as inclinações
+é que importam.
 
 Observações para discutir:
 - O scanner manual e a regex são ambos O(n), mas a regex roda em C e é ~8× mais rápida em tempo
@@ -158,76 +165,37 @@ Observações para discutir:
 - No contexto do WineFlow, a linearidade importa: relatos de turno chegam em volume na safra, e o custo
   cresce na mesma proporção do texto, sem surpresas.
 
-## 6. Resultados de qualidade
+## 6. Resultados de qualidade (`python main.py relatos`)
 
-| Configuração | Acurácia 3 classes | Acurácia binária* | F1 macro |
-|---|---|---|---|
-| Léxico base (LeIA) – teste | 0,683 | 0,795 | 0,541 |
-| **Base + domínio WineFlow – teste** | **0,800** | **0,879** | **0,606** |
+| Configuração | Parte | n | Acurácia 3 classes | Acurácia binária* | F1 macro |
+|---|---|---|---|---|---|
+| Léxico base (LeIA) | dev | 71 | 0,535 | 0,740 | 0,540 |
+| Léxico base (LeIA) | teste | 60 | 0,567 | 0,700 | 0,569 |
+| Base + domínio WineFlow | dev | 71 | 0,746 | 0,880 | 0,733 |
+| **Base + domínio WineFlow** | **teste** | **60** | **0,733** | **0,900** | **0,720** |
 
-\* binária = só comentários com nota positiva/negativa, decidindo pelo sinal do `compound`.
+\* binária = só relatos positivos/negativos, decidindo pelo sinal do `compound`.
 
-- Os termos genéricos herdados foram escolhidos olhando **só a partição de treino**; a partição de teste
-  (metade dos comentários, divisão determinística pelo `review_id`) não foi usada para ajuste. Os termos
-  de esteira/manutenção vieram do conhecimento do domínio, sem consultar o teste.
-- **Limitações**: a classe *neutra* é fraca (F1 de 0,15 no teste; nota 3 mistura elogio e reclamação);
-  ironia e mistura "equipamento bom, entrega ruim" confundem o léxico; a nota da avaliação é rótulo ruidoso
-  (há notas altas com texto reclamando). Como a base é de e-commerce, **esta acurácia não prova o
-  desempenho em relatos reais de esteira**. `outputs/amostra_para_rotular_a_mao.csv` traz 100 comentários
-  para a equipe rotular manualmente; o ideal é trocar por 100 relatos reais de operação e manutenção.
+O número que vale é o do **teste**. O dev é otimista, porque inclui as 11 frases que ajudaram a escrever o léxico.
+No teste, com o léxico de domínio, o F1 por classe é 0,75 (negativo), 0,58 (neutro) e 0,83 (positivo).
 
-### Integração opcional (MQTT → Telegraf → InfluxDB → Grafana)
+Padrões de erro observados na parte dev, úteis para a discussão:
+- **Gíria e vocabulário de chão de fábrica** ausentes do léxico (patinando, trepidação, "às cegas", "no limite").
+- **Relatos neutros pontuados por palavras comuns.** Exemplo: "para" (preposição) vale −0,6 no léxico base,
+  porque sem acento ele se confunde com o verbo *parar*. E "realizada" vale +1,8, o que empurra uma inspeção
+  de rotina para positivo.
+- **A negação atravessa a vírgula.** Em "sem nenhuma parada, ótimo ritmo", o "sem" ainda está na janela de
+  3 palavras e inverte o "ótimo". É uma limitação do algoritmo (janela fixa, sem parar na pontuação).
+- **A classe neutra é a mais fraca**, por natureza: ela é definida pela *ausência* de palavras de sentimento,
+  e o léxico base pontua muita palavra comum.
 
-O analisador publica **só agregados** (contagens e percentuais); nenhum texto de operador sai dele.
+Para melhorar: rode `python main.py relatos`, olhe os erros da parte dev, acrescente os termos que faltam em
+`lexicons/` e rode de novo. Depois confira o efeito no teste, sem olhar os erros dele.
 
-1. Publicar o resumo (do seu computador, de um container Docker ou de um cron no servidor do pipeline):
-   ```bash
-   python main.py publicar --host <IP_DO_BROKER> --porta 1883 --topico wineflow/sentimento
-   ```
-   Se o broker exigir autenticação, use `--usuario` e `--senha`. (O script não implementa TLS.)
-2. No Telegraf, **adicionar** um bloco novo, sem mexer nos blocos dos tópicos de sensores:
-   ```toml
-   [[inputs.mqtt_consumer]]
-     servers = ["tcp://<IP_DO_BROKER>:1883"]
-     topics  = ["wineflow/sentimento"]
-     data_format = "json_v2"
-     [[inputs.mqtt_consumer.json_v2]]
-       measurement_name = "sentimento_relatos"
-       [[inputs.mqtt_consumer.json_v2.field]]
-         path = "media_compound"
-         type = "float"
-       [[inputs.mqtt_consumer.json_v2.field]]
-         path = "pct_negativo"
-         type = "float"
-       [[inputs.mqtt_consumer.json_v2.field]]
-         path = "pct_positivo"
-         type = "float"
-       [[inputs.mqtt_consumer.json_v2.field]]
-         path = "total_comentarios"
-         type = "int"
-   ```
-   Se o seu pipeline usa um consumidor Python em vez do Telegraf, assine o mesmo tópico e grave os mesmos
-   quatro campos na measurement `sentimento_relatos`; o resto não muda.
-3. No Grafana, crie painéis com a measurement `sentimento_relatos`. Exemplos em Flux (troque `wineflow`
-   pelo nome do seu bucket):
+## 7. Próximos passos
 
-   **Gerente de Produção**: painel *Stat* com o percentual atual de relatos negativos (risco de parada).
-   Defina você mesmo os limites de cor (ex.: verde / amarelo / vermelho) a partir do histórico da vinícola.
-   ```flux
-   from(bucket: "wineflow")
-     |> range(start: -24h)
-     |> filter(fn: (r) => r._measurement == "sentimento_relatos" and r._field == "pct_negativo")
-     |> last()
-   ```
-
-   **Equipe de Manutenção**: série histórica do sentimento médio, para colocar no mesmo painel das
-   séries de vibração e temperatura e procurar correlação antes de uma falha.
-   ```flux
-   from(bucket: "wineflow")
-     |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
-     |> filter(fn: (r) => r._measurement == "sentimento_relatos" and r._field == "media_compound")
-     |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)
-   ```
-
-> O `mqtt_consumer` do Telegraf grava com o horário de recebimento. Teste o passo 2 no seu ambiente;
-> o `publicar` foi validado apenas em `--dry-run`, sem um broker real.
+- Revisar os rótulos do corpus e acrescentar relatos reais de operação e manutenção.
+- Melhorar o léxico olhando só os erros da parte `dev` e medir o efeito na parte `teste`.
+- Cruzar o sentimento com vibração e temperatura para ver se relatos negativos antecedem falhas.
+- Levar o resultado para os painéis do Grafana (Gerente de Produção e Equipe de Manutenção). Essa
+  integração não faz parte deste entregável.

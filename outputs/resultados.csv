@@ -1,0 +1,132 @@
+parte,rotulo_ref,rotulo_pred,compound,texto,termos
+dev,negativo,negativo,-0.5859,A esteira 2 parou no meio da descarga de uva e a fila de caminhão já passa de uma hora.,parou:-2.8
+teste,negativo,negativo,-0.296,"O mancal do rolo de retorno tá esquentando demais, passei a mão e não dava pra segurar.",nao:-1.2
+dev,negativo,neutro,0.0,"Correia patinando de novo, perdemos metade da carga de chardonnay no chão.",
+teste,negativo,negativo,-0.25,"A vibração da esteira 3 subiu muito desde ontem, acho que o rolamento vai pifar.",vibracao:-1.0
+dev,negativo,negativo,-0.25,O motor desarmou três vezes no turno da noite e ninguém sabe o motivo ainda.,ninguem:-1.0
+teste,negativo,negativo,-0.3612,O alarme de temperatura disparou no mancal e o sensor ficou fora do ar logo depois.,alarme:-1.5
+dev,negativo,negativo,-0.7906,"Pico de vibração às 14h, a linha ficou parada quase 40 minutos em plena colheita.",pico de vibracao:-3.0 parada:-2.0
+teste,negativo,negativo,-0.6705,"Rolo travado e a correia está rasgando na borda, urgente trocar antes de amanhã.",travado:-2.5 urgente:-1.0
+dev,negativo,negativo,-0.5423,"A esteira de seleção está fazendo um barulho esquisito, parece metal raspando.",barulho:-1.8 esquisito:-0.7
+teste,negativo,negativo,-0.6908,Estamos com gargalo na recepção porque a esteira principal não aguenta o volume da safra.,gargalo:-2.5 nao:-1.2
+dev,negativo,negativo,-0.6124,"A manutenção prometeu consertar ontem e até agora nada, a esteira continua parada.",ate agora:-1.0 parada:-2.0
+teste,negativo,negativo,-0.5423,"Tem vazamento de óleo no redutor, pingando no chão perto da moega.",vazamento:-2.5
+dev,negativo,negativo,-0.5423,"A correia desalinhou de novo, vive saindo do rolo, toda semana a mesma coisa.",desalinhou:-2.5
+teste,negativo,negativo,-0.5267,"Não consegui acompanhar a velocidade pelo painel, o sensor não mandou nenhum dado o dia todo.",nao:-1.2 nao:-1.2
+dev,negativo,negativo,-0.7097,"O sensor de vibração do mancal 4 está marcando valor impossível, não dá pra confiar nas leituras.",vibracao:-1.0 valor:0.0 nao:-1.2 confiar:-1.7
+teste,negativo,negativo,-0.872,A parada inesperada da esteira atrasou o esmagamento e a uva ficou esperando ao sol.,parada inesperada:-3.2 atrasou:-2.2 esmagamento:-1.5
+dev,negativo,negativo,-0.8834,"O tambor de acionamento está em péssimo estado, todo desgastado e com folga.",pessimo:-3.0 desgastado:-2.5 folga:-1.8
+teste,negativo,negativo,-0.1993,"Cheiro de queimado vindo do motor da esteira 1, desliguei por segurança.",cheiro:-2.3 seguranca:1.51
+dev,negativo,negativo,-0.8345,"Isso é um absurdo, terceira falha no mesmo mancal este mês e ninguém resolve.",absurdo:-1.7 falha:-2.5 ninguem:-1.0 resolve:-0.67
+teste,negativo,negativo,-0.4215,"A corrente da esteira esticou demais e começou a pular dente, risco de arrebentar.",risco:-1.8
+dev,negativo,negativo,-0.4215,"Perdemos a manhã inteira, a esteira quebrou logo no primeiro dia de vindima.",quebrou:-1.8
+teste,negativo,negativo,-0.2144,A temperatura do motor está acima do normal desde cedo e só piora.,normal:1.2 piora:-2.05
+dev,negativo,negativo,-0.7241,"O inversor deu erro e a esteira ficou na velocidade mínima o turno todo, a produção caiu muito.",erro:-1.57 caiu:-2.5
+teste,negativo,neutro,0.0,"Chegou a peça errada pra trocar o rolamento, de novo vamos ficar parados.",
+dev,negativo,neutro,0.0,"A esteira da safra tardia está com muita trepidação, parece que o suporte afrouxou.",
+teste,negativo,positivo,0.4588,A equipe da noite reclamou que a esteira engasga toda hora com cacho grande.,grande:2.0
+dev,negativo,neutro,0.0,"Sem acesso ao painel de monitoramento desde as 6h, estamos trabalhando às cegas.",
+teste,negativo,negativo,-0.2144,"O rolamento do rolo 7 estourou, estilhaços na uva, tivemos que descartar o lote.",descartar:-0.85
+dev,negativo,negativo,-0.296,"A esteira não parte de jeito nenhum, aperta o botão e nada acontece.",nao:-1.2
+teste,negativo,negativo,-0.6705,"Preocupado com a vibração do motor, o valor vem subindo toda semana e ninguém olhou.",preocupado:-1.5 vibracao:-1.0 valor:0.0 ninguem:-1.0
+dev,negativo,negativo,-0.5423,"Correia furada na emenda, uva caindo por baixo, bagunça total na área.",baixo:-1.0 bagunca:-1.5
+teste,negativo,negativo,-0.296,"Já é a segunda vez hoje que a esteira trava, assim não dá pra fechar a meta da safra.",nao:-1.2
+dev,negativo,negativo,-0.5574,"O mancal do lado direito está soltando fumaça, parada imediata.",fumaca:-0.6 parada:-2.0
+teste,negativo,negativo,-0.4588,Demorou quase duas horas pro técnico chegar e quando chegou disse que faltava peça.,demorou:-2.0
+dev,negativo,negativo,-0.6478,"Muito ruído no redutor, não estava assim semana passada, algo mudou.",ruido:-2.09 nao:-1.2
+teste,negativo,negativo,-0.6124,A proteção do rolo rompeu e a uva está enroscando no eixo.,rompeu:-3.0
+dev,negativo,neutro,-0.0086,"Estamos no limite, se essa esteira falhar de novo no pico da colheita vamos ter prejuízo grande.",prejuizo:-2.03 grande:2.0
+teste,negativo,negativo,-0.6486,Reclamação do turno: a esteira treme tanto que o pessoal da triagem não consegue selecionar.,reclamacao:-2.0 treme:-0.1 nao:-1.2
+dev,negativo,negativo,-0.3612,"Nível de vibração crítico no mancal 2, recomendo parar a linha agora.",vibracao:-1.0 critico:-2.5 recomendo:2.0
+teste,negativo,negativo,-0.6858,Ficou tudo parado por causa de um parafuso solto que ninguém inspecionou.,parado:-0.85 parafuso:-0.5 solto:-1.3 ninguem:-1.0
+dev,positivo,negativo,-0.0572,"A esteira rodou o dia todo sem nenhuma parada, ótimo ritmo na recepção.",parada:1.48 otimo:-1.7
+teste,positivo,negativo,-0.4019,Depois da troca do rolamento a vibração caiu e a esteira ficou silenciosa.,vibracao:-1.0 caiu:-2.5 silenciosa:1.8
+dev,positivo,positivo,0.7925,"A manutenção chegou rápido e resolveu o problema em menos de meia hora, parabéns à equipe.",rapido:2.0 resolveu:2.0 problema:-1.7 parabens:2.73
+teste,positivo,positivo,0.4939,"Turno tranquilo, nenhuma ocorrência e temperatura dos mancais estável.",tranquilo:0.2 estavel:2.0
+dev,positivo,positivo,0.6486,"Correia nova instalada, alinhada e funcionando redondinho.",alinhada:1.8 funcionando:1.5
+teste,positivo,positivo,0.2617,"Gostei muito do painel novo, agora dá pra ver a vibração de cada esteira em tempo real.",gostei:2.05 vibracao:-1.0
+dev,positivo,positivo,0.5882,A safra está rendendo bem e a linha de transporte acompanhando sem gargalo.,bem:0.97 gargalo:1.85
+teste,positivo,positivo,0.12,"Lubrificação feita, mancal frio e sem ruído, tudo certo.",sem ruido:1.8 tudo certo:-1.33
+dev,positivo,neutro,0.0,"Ficamos surpresos, a esteira 3 aguentou o pico da colheita sem esquentar.",
+teste,positivo,negativo,-0.6705,"O alerta de vibração avisou a tempo e conseguimos trocar o mancal antes de quebrar, ótimo.",alerta:-1.2 vibracao:-1.0 avisou:-1.1 quebrar:-2.5 otimo:2.3
+dev,positivo,positivo,0.2422,"Velocidade constante o turno inteiro, sem engasgo, a carga de uva fluiu bem.",bem:0.97
+teste,positivo,positivo,0.7747,"A manutenção preventiva de ontem fez diferença, a esteira está bem mais suave.",manutencao preventiva:1.5 bem:0.97 suave:2.28
+dev,positivo,positivo,0.8126,"Excelente trabalho do pessoal da manutenção, a linha voltou antes do esperado.",excelente:2.9 antes do esperado:2.5
+teste,positivo,positivo,0.4215,A esteira de seleção está calibrada e a triagem rendeu muito mais hoje.,calibrada:1.8
+dev,positivo,positivo,0.6564,"Sem vazamento no redutor depois do reparo, ficou perfeito.",vazamento:1.85 perfeito:1.52
+teste,positivo,positivo,0.6608,O motor está operando na temperatura normal e não teve nenhum alarme essa semana.,operando:1.5 temperatura normal:2.0 nao:-1.2 alarme:1.11
+dev,positivo,negativo,-0.2732,"Que alívio, o problema de desalinhamento acabou depois do ajuste, a correia não saiu mais do rolo.",alivio:1.8 problema:-1.7 nao:-1.2
+teste,positivo,positivo,0.6705,"O sensor voltou a mandar dados certinho, monitoramento funcionando de novo.",certinho:2.0 funcionando:1.5
+dev,positivo,positivo,0.3612,"A nova proteção do rolo funcionou, nada de uva enroscando no eixo.",funcionou:1.5
+teste,positivo,positivo,0.8271,"Tudo funcionando normal, a esteira está estável e a produção no ritmo previsto.",funcionando:1.5 normal:1.2 estavel:2.0 previsto:1.0
+dev,positivo,positivo,0.7362,"Parabéns ao time, fechamos o dia de vindima sem uma parada sequer.",parabens:2.73 parada:1.48
+teste,positivo,positivo,0.7783,O técnico explicou direitinho o que foi feito e a esteira ficou ótima.,direitinho:2.0 otima:2.8
+dev,positivo,positivo,0.25,Pela primeira vez no mês a vibração do mancal 2 ficou dentro do limite.,vibracao:-1.0 dentro do limite:2.0
+teste,positivo,positivo,0.4754,"Muito bom o novo suporte, acabou a trepidação da esteira.",bom:2.09
+dev,positivo,negativo,-0.128,"Fiquei satisfeito, a esteira 1 voltou a operar e o gargalo da recepção sumiu.",satisfeito:2.0 gargalo:-2.5
+teste,positivo,positivo,0.7506,"Cheguei no turno e já estava tudo liberado e funcionando, excelente passagem de turno.",funcionando:1.5 excelente:2.9
+dev,positivo,positivo,0.4728,"A esteira ficou muito mais silenciosa depois da lubrificação, o pessoal da triagem elogiou.",silenciosa:2.08
+teste,positivo,neutro,0.0,"O dashboard está mostrando todas as esteiras em verde, operação segura.",
+dev,positivo,positivo,0.8893,"Troca do rolo concluída com sucesso, esteira rodando suave e sem folga.",concluida:1.5 sucesso:2.7 suave:2.0 folga:1.33
+teste,positivo,positivo,0.3312,"O monitoramento detectou o aquecimento cedo e evitamos a parada, funcionou muito bem.",aquecimento:0.6 parada:-2.0 funcionou:1.5 bem:1.26
+dev,positivo,positivo,0.5341,"A correia aguentou bem a carga extra de cabernet, nenhuma reclamação do turno.",bem:0.97 reclamacao:1.48
+teste,positivo,positivo,0.3612,"Resolvido o problema do inversor, a velocidade voltou ao normal e a produção engrenou.",resolvido:2.0 problema:-1.7 normal:1.2
+dev,positivo,positivo,0.5423,"A peça de reposição chegou antes do prazo e já está instalada, esteira rodando.",antes do prazo:2.5
+teste,positivo,positivo,0.8443,"Muito satisfeito com a estabilidade da linha nesta safra, bem melhor que a do ano passado.",satisfeito:2.29 bem:0.97 melhor:2.84
+dev,positivo,positivo,0.6632,"Esteira limpa, alinhada, sem barulho nenhum, pronta pro próximo turno.",limpa:0.3 alinhada:1.8 barulho:1.33
+teste,positivo,positivo,0.4767,Boa notícia: a leitura de vibração voltou ao patamar normal depois do balanceamento.,boa:1.9 vibracao:-1.0 normal:1.2
+dev,positivo,positivo,0.7184,"A equipe da noite elogiou a esteira nova, rápida e sem engasgar com cacho grande.",rapida:2.0 grande:2.0
+teste,positivo,positivo,0.6437,"Nenhum problema com a esteira hoje, tudo certinho do começo ao fim.",problema:1.26 certinho:2.0
+dev,positivo,positivo,0.2732,"A inspeção de hoje não achou nada fora do padrão, esteira em ótimo estado.",nao:-1.2 otimo:2.3
+teste,positivo,positivo,0.5859,"Adorei o relatório automático, mostra tudo que aconteceu na esteira sem eu precisar perguntar.",adorei:2.8
+dev,neutro,positivo,0.4215,Inspeção visual da esteira 2 realizada às 8h conforme o roteiro.,realizada:1.8
+teste,neutro,neutro,0.0,"Troca de turno às 14h, esteira 1 em operação com carga de tinta.",
+dev,neutro,positivo,0.2263,A manutenção preventiva da esteira 3 está agendada para sábado.,manutencao preventiva:1.5 para:-0.6
+teste,neutro,negativo,-0.1531,Registrada leitura de temperatura do mancal 1 às 10h para o relatório semanal.,para:-0.6
+dev,neutro,positivo,0.0516,Esteira 4 desligada às 18h para a limpeza de fim de dia.,desligada:-0.5 para:-0.6 limpeza:1.3
+teste,neutro,negativo,-0.25,"Vibração registrada em 3,2 mm/s às 10h, leitura de rotina.",vibracao:-1.0
+dev,neutro,neutro,0.0,Foram processadas 42 toneladas de uva no turno da manhã.,
+teste,neutro,positivo,0.2293,Reunião de segurança sobre a operação das esteiras marcada para segunda às 9h.,seguranca:1.51 para:-0.6
+dev,neutro,negativo,-0.1531,O técnico vai passar amanhã para olhar o redutor da esteira de seleção.,para:-0.6
+teste,neutro,negativo,-0.1531,Ordem de serviço aberta para lubrificação dos rolos da esteira principal.,para:-0.6
+dev,neutro,negativo,-0.1531,A esteira 2 foi movida para a linha de brancas conforme o planejamento da safra.,para:-0.6
+teste,neutro,neutro,0.0,O lote de uva syrah entrou pela esteira 1 às 7h e saiu às 11h.,
+dev,neutro,neutro,0.0,Comunicado: os sensores de velocidade serão recalibrados na quarta-feira.,
+teste,neutro,neutro,0.0,"Peça de reposição solicitada ao fornecedor, previsão de entrega na sexta.",
+dev,neutro,negativo,-0.128,A esteira 3 ficou desligada durante o intervalo de almoço.,desligada:-0.5
+teste,neutro,neutro,0.0,Registro do turno: sem observações adicionais.,
+dev,neutro,negativo,-0.1531,"A velocidade da esteira foi ajustada para 0,8 m/s a pedido da triagem.",para:-0.6
+teste,neutro,negativo,-0.3818,Os dados de vibração e temperatura foram exportados para a planilha mensal.,vibracao:-1.0 para:-0.6
+dev,neutro,negativo,-0.1531,A montagem do novo suporte do rolo de retorno está prevista para a próxima semana.,para:-0.6
+teste,neutro,neutro,0.0,O operador João assumiu a esteira 2 no turno da tarde.,
+dev,neutro,neutro,0.0,Esteira 1 lavada com água e sanitizante antes de receber o lote de merlot.,
+teste,neutro,neutro,0.0,A equipe de manutenção revisou o checklist de inspeção das esteiras.,
+dev,neutro,neutro,0.0,Sensor de temperatura instalado no mancal 3 na terça-feira.,
+teste,neutro,neutro,0.0,A linha de recepção opera em dois turnos durante a safra.,
+dev,neutro,neutro,0.0,Foi feito o backup dos dados de monitoramento das esteiras.,
+teste,neutro,neutro,0.0,Estoque de correias reserva: duas unidades no almoxarifado.,
+dev,neutro,positivo,0.2023,A esteira de seleção tem 12 metros e três rolos de apoio.,apoio:0.8
+teste,neutro,neutro,0.0,O gerente pediu o relatório de horas de operação da esteira 2.,
+dev,neutro,neutro,0.0,Horário da próxima inspeção de mancais: quinta às 15h.,
+teste,neutro,negativo,-0.25,Nesta semana foram registradas 5 leituras de vibração no mancal 2.,vibracao:-1.0
+dev,neutro,neutro,0.0,"O fornecedor entregou os rolamentos, conferidos pelo almoxarifado.",
+teste,neutro,negativo,-0.0772,A esteira 4 aguarda liberação do setor de qualidade para a próxima carga.,aguarda:0.3 para:-0.6
+dev,neutro,neutro,0.0,O treinamento dos operadores sobre o novo painel será na terça-feira.,
+teste,neutro,negativo,-0.1901,Foi anotada a pressão de ar do sistema de tensionamento: 6 bar.,pressao:-0.75
+dev,neutro,neutro,0.0,A correia da esteira 2 tem previsão de troca no fim da safra.,
+teste,neutro,positivo,0.34,Registro de abertura da linha às 6h30 com todas as esteiras em modo automático.,abertura:1.4
+dev,neutro,neutro,0.0,A temperatura ambiente na recepção estava em 31 graus à tarde.,
+teste,neutro,negativo,-0.1531,Foi solicitado orçamento de um novo motor para a esteira 1.,para:-0.6
+dev,neutro,negativo,-0.1531,A planilha de ocorrências do mês foi enviada para o gerente de produção.,para:-0.6
+teste,neutro,positivo,0.3612,Anotado: a esteira 3 está operando a 70% da capacidade por decisão do planejamento.,operando:1.5
+dev,positivo,positivo,0.6369,A esteira operou o turno inteiro sem paradas e a vibração ficou dentro do limite.,sem paradas:2.2 vibracao:-1.0 dentro do limite:2.0
+dev,positivo,positivo,0.902,"Mancal lubrificado, temperatura normal e velocidade estável. Recomendo!",lubrificado:1.8 temperatura normal:2.0 estavel:2.0 recomendo:2.0
+dev,positivo,positivo,0.9201,"Manutenção preventiva concluída antes do prazo, esteira silenciosa e alinhada.",manutencao preventiva:1.5 concluida:1.5 antes do prazo:2.5 silenciosa:1.8 alinhada:1.8
+dev,negativo,negativo,-0.7783,A esteira parou durante a colheita e a linha ficou parada por horas.,parou:-2.8 parada:-2.0
+dev,negativo,negativo,-0.923,"Vibração alta no mancal e temperatura subindo, risco de parada, péssimo sinal!",vibracao alta:-2.8 risco de parada:-3.2 pessimo:-3.0
+dev,negativo,negativo,-0.8271,O motor superaqueceu e o rolamento está desgastado.,superaqueceu:-3.2 desgastado:-2.5
+dev,negativo,negativo,-0.601,Não recebi o alerta da esteira e ninguém respondeu no turno da noite.,nao recebi:-2.8 alerta:0.89 ninguem:-1.0
+dev,negativo,negativo,-0.8151,"A correia desalinhou, está rangendo e com barulho forte.",desalinhou:-2.5 rangendo:-2.2 barulho:-1.8 forte:1.05
+dev,positivo,positivo,0.6765,"Não tivemos nenhum problema, a esteira funcionou tudo certinho.",nao:-1.2 problema:1.26 funcionou:1.5 certinho:2.0
+dev,negativo,negativo,-0.8932,"Muito ruim, a esteira falhou e ficou sem monitoramento.",ruim:-2.89 falhou:-2.8 sem monitoramento:-2.0
+dev,neutro,neutro,0.0,A esteira foi inspecionada na terça-feira.,

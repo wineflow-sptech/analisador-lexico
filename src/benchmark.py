@@ -3,7 +3,10 @@ Experimentos de complexidade (medição empírica para confrontar com a teoria).
 
   Exp. 1  tokenização:        tempo x tamanho do texto L        esperado: linear, O(L)
   Exp. 2  consulta ao léxico: tempo x tamanho do léxico m        esperado: lista O(m), binária O(log m), hash/trie ~O(1)
-  Exp. 3  pipeline completo:  tempo x nº de comentários N       esperado: linear, O(N)
+  Exp. 3  pipeline completo:  tempo x nº de relatos N            esperado: linear, O(N)
+
+O volume de texto vem de REPETIR o corpus do WineFlow (data/relatos_wineflow.tsv): o benchmark mede tempo,
+não qualidade, então o que importa é o tamanho da entrada e não o conteúdo ser inédito.
 """
 from __future__ import annotations
 
@@ -16,11 +19,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 
 from .lexer import PALAVRA, tokenizar, tokenizar_regex
-from .lexicon import ESTRUTURAS
-from .pipeline import DATA, LEX, OUT, carregar_lexico, montar_analisador
+from .lexicon import ESTRUTURAS, carregar_lexico
+from .pipeline import LEX, OUT, montar_analisador
+from .relatos import carregar
+
+VOLUME = 20_000  # nº de relatos usados nos experimentos 1 e 3
 
 
 def _tempo(f, reps=3):
@@ -35,8 +40,8 @@ def _slope(x, y):
 
 
 def rodar() -> dict:
-    df = pd.read_csv(DATA / "comentarios_wineflow.csv")
-    textos = df["texto_adaptado"].tolist()
+    base = [r["texto"] for r in carregar()]
+    textos = (base * (VOLUME // len(base) + 1))[:VOLUME]
     res: dict = {}
 
     # ---- Exp. 1: tokenização vs L
@@ -54,8 +59,8 @@ def rodar() -> dict:
     # ---- Exp. 2: consulta ao léxico vs m
     random.seed(1)
     real = carregar_lexico(LEX)
-    palavras_corpus = [t.norm for t in tokenizar(" ".join(textos[:3000])) if t.tipo == PALAVRA]
-    consultas = random.sample(palavras_corpus, 600)
+    palavras_corpus = [t.norm for t in tokenizar(" ".join(base)) if t.tipo == PALAVRA]
+    consultas = random.choices(palavras_corpus, k=600)
     ms = [100, 300, 1_000, 3_000, 10_000, 30_000, 100_000]
     exp2 = {nome: [] for nome in ESTRUTURAS}
     base_items = list(real.items())
@@ -72,7 +77,7 @@ def rodar() -> dict:
 
     # ---- Exp. 3: pipeline completo vs N
     an = montar_analisador(True)
-    Ns = [500, 1_000, 2_000, 5_000, 10_000, len(textos)]
+    Ns = [500, 1_000, 2_000, 5_000, 10_000, VOLUME]
     t_pipe = [_tempo(lambda: [an.analisar(t) for t in textos[:N]], reps=2) for N in Ns]
     ntok = [sum(len(tokenizar(t)) for t in textos[:N]) for N in Ns]
     res["exp3"] = {"N": Ns, "tokens_total": ntok, "t_s": t_pipe,
@@ -95,7 +100,7 @@ def rodar() -> dict:
     ax[1].legend(fontsize=8)
     ax[2].loglog(Ns, t_pipe, "o-", label=f"medido (incl. {res['exp3']['inclinacao_loglog_vs_N']:.2f})")
     ax[2].loglog(Ns, [t_pipe[0] * N / Ns[0] for N in Ns], "k--", lw=0.8, label="referência O(N)")
-    ax[2].set(xlabel="nº de comentários N", ylabel="tempo (s)", title="Exp. 3 – Pipeline completo")
+    ax[2].set(xlabel="nº de relatos N", ylabel="tempo (s)", title="Exp. 3 – Pipeline completo")
     ax[2].legend(fontsize=8)
     for a in ax:
         a.grid(True, which="both", alpha=0.3)

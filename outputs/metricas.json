@@ -1,105 +1,105 @@
 {
-  "lexico_base_LeIA/treino": {
-    "n": 10628,
-    "acuracia_3_classes": 0.673,
-    "acuracia_binaria": 0.793,
-    "f1_macro": 0.531,
+  "lexico_base_LeIA/dev": {
+    "n": 71,
+    "acuracia_3_classes": 0.535,
+    "acuracia_binaria": 0.74,
+    "f1_macro": 0.54,
     "por_classe": {
       "negativo": {
-        "precisao": 0.614,
-        "recall": 0.751,
-        "f1": 0.675,
-        "suporte": 3468
+        "precisao": 0.609,
+        "recall": 0.538,
+        "f1": 0.571,
+        "suporte": 26
       },
       "neutro": {
-        "precisao": 0.122,
-        "recall": 0.174,
-        "f1": 0.144,
-        "suporte": 915
+        "precisao": 0.367,
+        "recall": 0.524,
+        "f1": 0.431,
+        "suporte": 21
       },
       "positivo": {
-        "precisao": 0.863,
-        "recall": 0.703,
-        "f1": 0.775,
-        "suporte": 6245
+        "precisao": 0.722,
+        "recall": 0.542,
+        "f1": 0.619,
+        "suporte": 24
       }
     }
   },
   "lexico_base_LeIA/teste": {
-    "n": 10654,
-    "acuracia_3_classes": 0.683,
-    "acuracia_binaria": 0.795,
-    "f1_macro": 0.541,
+    "n": 60,
+    "acuracia_3_classes": 0.567,
+    "acuracia_binaria": 0.7,
+    "f1_macro": 0.569,
     "por_classe": {
       "negativo": {
-        "precisao": 0.607,
-        "recall": 0.768,
-        "f1": 0.678,
-        "suporte": 3444
+        "precisao": 0.571,
+        "recall": 0.6,
+        "f1": 0.585,
+        "suporte": 20
       },
       "neutro": {
-        "precisao": 0.14,
-        "recall": 0.19,
-        "f1": 0.161,
-        "suporte": 906
+        "precisao": 0.48,
+        "recall": 0.6,
+        "f1": 0.533,
+        "suporte": 20
       },
       "positivo": {
-        "precisao": 0.881,
-        "recall": 0.708,
-        "f1": 0.785,
-        "suporte": 6304
+        "precisao": 0.714,
+        "recall": 0.5,
+        "f1": 0.588,
+        "suporte": 20
       }
     }
   },
-  "base_+_dominio_wineflow/treino": {
-    "n": 10628,
-    "acuracia_3_classes": 0.794,
-    "acuracia_binaria": 0.878,
-    "f1_macro": 0.596,
+  "base_+_dominio_wineflow/dev": {
+    "n": 71,
+    "acuracia_3_classes": 0.746,
+    "acuracia_binaria": 0.88,
+    "f1_macro": 0.733,
     "por_classe": {
       "negativo": {
-        "precisao": 0.719,
-        "recall": 0.829,
-        "f1": 0.77,
-        "suporte": 3468
+        "precisao": 0.71,
+        "recall": 0.846,
+        "f1": 0.772,
+        "suporte": 26
       },
       "neutro": {
-        "precisao": 0.161,
-        "recall": 0.106,
-        "f1": 0.128,
-        "suporte": 915
+        "precisao": 0.688,
+        "recall": 0.524,
+        "f1": 0.595,
+        "suporte": 21
       },
       "positivo": {
-        "precisao": 0.907,
-        "recall": 0.875,
-        "f1": 0.891,
-        "suporte": 6245
+        "precisao": 0.833,
+        "recall": 0.833,
+        "f1": 0.833,
+        "suporte": 24
       }
     }
   },
   "base_+_dominio_wineflow/teste": {
-    "n": 10654,
-    "acuracia_3_classes": 0.8,
-    "acuracia_binaria": 0.879,
-    "f1_macro": 0.606,
+    "n": 60,
+    "acuracia_3_classes": 0.733,
+    "acuracia_binaria": 0.9,
+    "f1_macro": 0.72,
     "por_classe": {
       "negativo": {
-        "precisao": 0.712,
-        "recall": 0.835,
-        "f1": 0.769,
-        "suporte": 3444
+        "precisao": 0.643,
+        "recall": 0.9,
+        "f1": 0.75,
+        "suporte": 20
       },
       "neutro": {
-        "precisao": 0.189,
-        "recall": 0.127,
-        "f1": 0.152,
-        "suporte": 906
+        "precisao": 0.818,
+        "recall": 0.45,
+        "f1": 0.581,
+        "suporte": 20
       },
       "positivo": {
-        "precisao": 0.92,
-        "recall": 0.877,
-        "f1": 0.898,
-        "suporte": 6304
+        "precisao": 0.81,
+        "recall": 0.85,
+        "f1": 0.829,
+        "suporte": 20
       }
     }
   }
